@@ -1,0 +1,28 @@
+const prefix = 'gym2027-shell-';
+const cacheName = prefix + '1';
+const assets = ['./', './index.html', './style.css', './app.js', './plans.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+  const scope = self.registration.scope;
+  if (request.mode === 'navigate') {
+    event.respondWith(caches.open(cacheName).then(cache => cache.match(new URL('./index.html', scope))).then(response => response || fetch(request)));
+    return;
+  }
+  if (assets.some(asset => new URL(asset, scope).href === request.url)) {
+    event.respondWith(caches.open(cacheName).then(cache => cache.match(request)).then(response => response || fetch(request)));
+  }
+});
