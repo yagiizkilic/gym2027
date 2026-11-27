@@ -1,9 +1,14 @@
 const prefix = 'gym2027-shell-';
-const cacheName = prefix + '1';
-const assets = ['./', './index.html', './style.css', './app.js', './plans.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const cacheName = prefix + '2.0.2';
+const assets = ['./', './index.html', './style.css', './app.js', './plans.js', './catalog.js', './data.js', './stats.js', './social.js', './backend.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    // Do not populate a new app version with stale HTTP-cache responses.
+    await cache.addAll(assets.map(asset => new Request(asset, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {

@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111211">
+  <meta name="theme-color" content="#111315">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>GYM 2027</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon-192.png">
@@ -14,7 +16,12 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <header class="shell top"><a class="brand" href="#antrenman"><span class="mark">G</span> GYM <b>2027</b></a><span id="connection"></span></header>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#antrenman"><span class="mark" aria-hidden="true">G</span><span>GYM<span class="brand-year">2027</span></span></a>
+      <div class="top-actions"><span id="connection"></span><a class="settings-link" href="#ayarlar" data-nav aria-label="Ayarlar" title="Ayarlar">⚙</a></div>
+    </div>
+  </header>
   <main class="shell" id="screen"></main>
   <aside id="rest" class="rest" hidden>
     <div><small>Dinlenme</small><strong id="remaining" role="timer"></strong></div>
@@ -23,11 +30,13 @@
   </aside>
   <nav class="bottom" aria-label="Ana menü">
     <div class="shell">
-      <a href="#antrenman"><span aria-hidden="true">▤</span>Antrenman</a>
-      <a href="#gecmis"><span aria-hidden="true">◷</span>Geçmiş</a>
-      <a href="#gelisim"><span aria-hidden="true">↗</span>Gelişim</a>
+      <a href="#antrenman" data-nav><span aria-hidden="true">▤</span>Antrenman</a>
+      <a href="#gecmis" data-nav><span aria-hidden="true">◷</span>Geçmiş</a>
+      <a href="#gelisim" data-nav><span aria-hidden="true">⌁</span>Gelişim</a>
+      <a href="#arkadas" data-nav><span aria-hidden="true">◎</span>Arkadaşlar</a>
     </div>
   </nav>
   <div id="storage-alert" hidden role="alert">Cihaza kayıt yapılamadı. Bu oturumdaki değişiklikler sayfa kapanınca kaybolabilir.</div>
+  <noscript><p class="shell">GYM 2027 için JavaScript’i aç.</p></noscript>
 </body>
 </html>
